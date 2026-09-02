@@ -1,14 +1,19 @@
-﻿using CG.Client.UI;
-using HarmonyLib;
+﻿using HarmonyLib;
+using PlatformAbstractionLayer;
 
 namespace BlockGameInvites
 {
-    [HarmonyPatch(typeof(FadeController), "Start")]
+    [HarmonyPatch(typeof(PlatformService), "OnLobbyInvite")]
     internal class Patch
     {
-        static void Postfix()
+        static bool Prefix(UserID userID, string platformLobbyID)
         {
-            BepinPlugin.Log.LogInfo("Example Patch Executed");
+            if (Config.BlockInvites.Value)
+            {
+                BepinPlugin.Log.LogInfo($"Blocking invite from {userID.Value}");
+                return false;
+            }
+            return true;
         }
     }
 }
