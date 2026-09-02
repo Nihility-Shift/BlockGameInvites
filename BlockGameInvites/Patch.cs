@@ -8,7 +8,7 @@ namespace BlockGameInvites
     {
         static bool Prefix(UserID userID, string platformLobbyID)
         {
-            if (Config.BlockInvites.Value)
+            if (Configs.BlockInvites.Value)
             {
                 BepinPlugin.Log.LogInfo($"Blocking invite from {userID.Value}");
                 return false;

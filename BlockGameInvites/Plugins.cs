@@ -17,6 +17,7 @@ namespace BlockGameInvites
         private void Awake()
         {
             Log = Logger;
+            Configs.Load(this);
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
             Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
         }
@@ -25,7 +26,7 @@ namespace BlockGameInvites
 
     public class VoidManagerPlugin : VoidPlugin
     {
-        public override MultiplayerType MPType => MultiplayerType.All;
+        public override MultiplayerType MPType => MultiplayerType.Client;
 
         public override string Author => MyPluginInfo.PLUGIN_AUTHORS;
 

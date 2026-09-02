@@ -12,10 +12,10 @@ namespace BlockGameInvites
 
         public override void Draw()
         {
-            string text = Config.BlockInvites.Value ? "User Invites Blocked" : "User Invites Allowed";
+            string text = Configs.BlockInvites.Value ? "User Invites Blocked" : "User Invites Allowed";
             if (Button(text))
             {
-                Config.BlockInvites.Value = !Config.BlockInvites.Value;
+                Configs.BlockInvites.Value = !Configs.BlockInvites.Value;
             }
         }
     }
